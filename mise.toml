@@ -25,12 +25,12 @@ task.quiet = true
 
 [tasks]
 # Run
-"run:hello-world" = { run = "cargo run --locked --package hello-world" }
+"run:netseek" = { run = "cargo run --locked --package netseek" }
 
 # Build
-build = { depends = ["build:packages", "build:lints"] }
+build = { depends = ["build:packages"] }
 "build:packages" = { extends = "rust:build", dir = "." }
-"build:hello-world" = { run = "cargo build --locked --package hello-world" }
+"build:netseek" = { run = "cargo build --locked --package netseek" }
 
 # Check
 check = { run = [
