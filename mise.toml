@@ -32,6 +32,9 @@ build = { depends = ["build:packages"] }
 "build:packages" = { extends = "rust:build", dir = "." }
 "build:netseek" = { run = "cargo build --locked --package netseek" }
 
+# Install
+install = { run = "cargo install --locked --path packages/netseek" }
+
 # Check
 check = { run = [
   { task = "fmt:check" },
