@@ -28,7 +28,11 @@ impl Client {
 		let agent: Agent = Agent::config_builder()
 			.timeout_global(Some(Duration::from_secs(TIMEOUT_SECS)))
 			.http_status_as_error(false)
-			.user_agent(concat!("netseek/", env!("CARGO_PKG_VERSION")))
+			.user_agent(
+				"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+			)
+			.accept("*/*")
+			.accept_encoding("gzip, deflate, br, zstd")
 			.build()
 			.into();
 		Ok(Self {
