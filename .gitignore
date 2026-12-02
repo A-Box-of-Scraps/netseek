@@ -13,3 +13,6 @@ target/
 
 # MacOS
 .DS_Store
+
+# References
+.references/
