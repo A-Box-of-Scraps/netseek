@@ -14,6 +14,42 @@ mise run install
 
 > Make sure `$HOME/.cargo/bin` is in your `PATH`.
 
+## Usage
+
+Pass a query to search websites, or use `news` or `videos` to search for articles or videos. Quote queries that contain
+multiple words.
+
+```text
+netseek [OPTIONS] <QUERY>
+netseek news [OPTIONS] <QUERY>
+netseek videos [OPTIONS] <QUERY>
+```
+
+| Option              | Description                                                                                   |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| `--json`            | Print a JSON object with `results` and `next_url`.                                            |
+| `--page <PAGE>`     | Select a results page (default: 1). Website searches support only page 1.                     |
+| `--offset <OFFSET>` | Skip results within the selected batch (default: 0).                                          |
+| `--limit <LIMIT>`   | Maximum number of results to print from the batch (default: 10).                              |
+| `--since <SINCE>`   | Restrict results to the past `day`, `week`, or `month`. Website searches also support `year`. |
+| `--region <REGION>` | Use a DuckDuckGo region code, such as `us-en` or `de-de`.                                     |
+| `--safe <SAFE>`     | Set safe search to `strict`, `moderate`, or `off` (default: provider setting).                |
+| `-h`, `--help`      | Show help for netseek or the selected subcommand.                                             |
+| `-V`, `--version`   | Print the netseek version.                                                                    |
+
+## Examples
+
+```bash
+# Find up to five websites about bike repair.
+netseek --limit 5 "bike repair guide"
+
+# Save this week's offshore wind news as JSON.
+netseek news --since week --json "offshore wind" > news.json
+
+# Find sourdough starter videos using the US English region.
+netseek videos --region us-en "sourdough starter"
+```
+
 ## Changelog
 
 All notable changes to this crate are documented [HERE](./CHANGELOG.md)!
