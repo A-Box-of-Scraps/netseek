@@ -16,7 +16,7 @@ mise run install
 
 ## Changelog
 
-All notable changes to this crate are documented[HERE](./CHANGELOG.md)!
+All notable changes to this crate are documented [HERE](./CHANGELOG.md)!
 
 ## License
 
