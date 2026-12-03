@@ -29,7 +29,6 @@ rust-toolchain.toml
 rustfmt.toml
 ```
 
-
 ## Verification
 
 At least `mise run check` must pass to validate changes.
