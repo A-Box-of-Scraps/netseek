@@ -4,7 +4,7 @@ netseek is a lightweight, agent-first web search CLI.
 
 ## Packages
 
-### [netseek](https://github.com/A-Box-of-Scraps/netseek/blob/main/packages/netseek/README.md)
+### [netseek](https://github.com/a-box-of-scraps/netseek/blob/HEAD/packages/netseek/README.md)
 
 netseek is a lightweight, agent-first web search CLI.
 

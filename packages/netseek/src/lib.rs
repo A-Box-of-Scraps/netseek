@@ -1,3 +1,4 @@
+#![doc = include_str!("../README.md")]
 mod cli;
 mod ddg;
 mod output;
