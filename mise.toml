@@ -6,6 +6,7 @@ cargo-nextest = "0.9.152"
 "cargo:jscpd" = "5.4.3"
 dprint = "0.65.0"
 mold = { version = "3.0.0", os = ["linux"] }
+python = "3.13"
 ruff = "0.17.6"
 "pypi:basedpyright" = "1.40.2"
 uv = "0.13.9"
