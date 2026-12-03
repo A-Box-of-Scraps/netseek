@@ -37,13 +37,19 @@ jobs:
       - name: Cache Cargo dependencies and build artifacts
         uses: Swatinem/rust-cache@v2
 
+      - name: Hash Dylint manifest inputs
+        id: dylint-inputs
+        run: |
+          digest=$(python3 scripts/dylint_cache_key.py)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
       - name: Cache Dylint driver and compiled lint libraries
         uses: actions/cache@v6
         with:
           path: |
             ~/.dylint_drivers
             target/dylint/libraries
-          key: dylint-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.LINT_TOOLCHAIN }}-${{ hashFiles('mise.toml', 'Cargo.toml', '.cargo/config.toml', 'rust-toolchain.toml') }}
+          key: dylint-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.LINT_TOOLCHAIN }}-${{ steps.dylint-inputs.outputs.digest }}-${{ hashFiles('.cargo/config.toml', 'rust-toolchain.toml') }}
 
       - name: Install and cache mise tools
         uses: jdx/mise-action@v5
