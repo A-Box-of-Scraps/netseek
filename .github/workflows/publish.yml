@@ -1,0 +1,51 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+
+env:
+  MISE_HTTP_TIMEOUT: 300s
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crates-io-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    uses: ./.github/workflows/CI.yml
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: jdx/mise-action@v5
+        with:
+          install_args: mold
+
+      - name: Prepare release
+        id: prepare
+        run: python3 scripts/publish.py prepare
+
+      - name: Save recovery patch and release plan
+        if: steps.prepare.outputs.selected == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/netseek-release/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish crates and push changelogs
+        if: steps.prepare.outputs.selected == 'true'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: python3 scripts/publish.py publish

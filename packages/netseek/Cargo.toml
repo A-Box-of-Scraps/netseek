@@ -1,9 +1,10 @@
 [package]
 name = "netseek"
 version = "0.1.0"
+categories = ["command-line-utilities"]
 edition.workspace = true
+keywords = ["search", "cli", "duckduckgo"]
 license.workspace = true
-publish = false
 repository.workspace = true
 rust-version.workspace = true
 description = "A lightweight, agent-first web search CLI."
