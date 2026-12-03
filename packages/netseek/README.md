@@ -4,10 +4,12 @@ netseek is a lightweight, agent-first web search CLI.
 
 ## Installation
 
-To install netseek, run the following command from the project root:
+To install netseek, run the following command:
 
 ```bash
-mise run install
+cargo install netseek@0.1.0
+# or from the project root:
+# mise run install
 # or
 # cargo install --locked --path packages/netseek
 ```
