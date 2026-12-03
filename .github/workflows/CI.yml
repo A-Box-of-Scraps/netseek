@@ -8,6 +8,7 @@ on:
       - main
 
 env:
+  LINT_TOOLCHAIN: nightly-2026-11-20
   MISE_HTTP_TIMEOUT: 300s
 
 permissions:
@@ -22,7 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out repository
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -30,14 +32,23 @@ jobs:
         run: rustup toolchain install
 
       - name: Install lint Rust toolchain
-        run: rustup toolchain install nightly-2026-11-20 --profile minimal --component rustc-dev,llvm-tools-preview,clippy,rustfmt
+        run: rustup toolchain install "$LINT_TOOLCHAIN" --profile minimal --component rustc-dev,llvm-tools-preview,clippy,rustfmt
 
       - name: Cache Cargo dependencies and build artifacts
         uses: Swatinem/rust-cache@v2
+
+      - name: Cache Dylint driver and compiled lint libraries
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.dylint_drivers
+            target/dylint/libraries
+          key: dylint-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.LINT_TOOLCHAIN }}-${{ hashFiles('mise.toml', 'Cargo.toml', '.cargo/config.toml', 'rust-toolchain.toml') }}
 
       - name: Install and cache mise tools
         uses: jdx/mise-action@v5
         with:
           cache: true
 
-      - run: mise run check
+      - name: Check
+        run: mise run check

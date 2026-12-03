@@ -68,5 +68,5 @@ wildcard_dependencies = "warn"
 
 [workspace.metadata.dylint]
 libraries = [
-  { git = "https://github.com/A-Box-of-Scraps/abos-rs.git", pattern = "lints/rules" },
+  { git = "https://github.com/A-Box-of-Scraps/abos-rs.git", rev = "b125ca4385b9607d9f5196bff545ec02db42ef72", pattern = "lints/rules" },
 ]
