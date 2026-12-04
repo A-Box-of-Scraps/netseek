@@ -4,5 +4,7 @@ use netseek::{Cli, Client};
 use std::io;
 
 fn main() -> Result<()> {
-	Cli::parse().run(&Client::duckduckgo()?, io::stdout().lock())
+	let cli: Cli = Cli::parse();
+	let client: Client = cli.client()?;
+	cli.run(&client, io::stdout().lock())
 }

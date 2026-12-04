@@ -69,8 +69,11 @@ fn text(element: ElementRef<'_>) -> String {
 
 fn destination(base: &Url, href: &str) -> Option<String> {
 	let url: Url = base.join(href).ok()?;
-	let is_redirect: bool =
-		url.path() == "/l/" && matches!(url.host_str(), Some("duckduckgo.com" | "html.duckduckgo.com"));
+	let is_redirect: bool = url.path() == "/l/"
+		&& matches!(
+			url.host_str(),
+			Some("duckduckgo.com" | "html.duckduckgo.com" | "noai.duckduckgo.com")
+		);
 	if is_redirect {
 		return url
 			.query_pairs()

@@ -21,6 +21,9 @@ mod args {
 		pub(super) query: Option<String>,
 		#[command(subcommand)]
 		pub(super) mode: Option<Command>,
+		/// Search using noai.duckduckgo.com.
+		#[arg(long, global = true)]
+		pub(super) no_ai: bool,
 		/// Print a JSON object with results and next_url.
 		#[arg(long, global = true)]
 		pub(super) json: bool,
@@ -56,6 +59,14 @@ pub use args::Cli;
 use args::Command;
 
 impl Cli {
+	pub fn client(&self) -> Result<Client> {
+		if self.no_ai {
+			Client::with_endpoints("https://noai.duckduckgo.com/html/", "https://noai.duckduckgo.com/")
+		} else {
+			Client::duckduckgo()
+		}
+	}
+
 	pub fn run(self, client: &Client, writer: impl Write) -> Result<()> {
 		let (mode, query): (Mode, String) = match (self.mode, self.query) {
 			(None, Some(query)) => (Mode::Web, query),

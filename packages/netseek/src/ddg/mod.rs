@@ -20,7 +20,7 @@ pub struct Client {
 
 impl Client {
 	pub fn duckduckgo() -> Result<Self> {
-		Self::with_endpoints("https://html.duckduckgo.com/html", "https://duckduckgo.com/")
+		Self::with_endpoints("https://html.duckduckgo.com/html/", "https://duckduckgo.com/")
 	}
 
 	pub fn with_endpoints(web: &str, origin: &str) -> Result<Self> {
@@ -85,3 +85,7 @@ fn read_response(mut response: Response<Body>) -> Result<String> {
 	}
 	Ok(body)
 }
+
+#[cfg(test)]
+#[path = "../../tests/ddg/endpoints.rs"]
+mod endpoints_tests;
