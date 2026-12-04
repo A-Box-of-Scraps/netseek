@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-04
+
 ### Fixed
 
 - Corrected the installation version and documented the `--no-ai` option in the usage guide.
