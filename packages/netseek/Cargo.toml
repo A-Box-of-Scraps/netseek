@@ -1,6 +1,6 @@
 [package]
 name = "netseek"
-version = "0.1.0"
+version = "1.1.0"
 categories = ["command-line-utilities"]
 edition.workspace = true
 keywords = ["search", "cli", "duckduckgo"]
