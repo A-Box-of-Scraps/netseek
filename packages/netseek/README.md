@@ -1,8 +1,8 @@
 # netseek
 
 [![GitHub repository](https://img.shields.io/badge/GitHub-netseek-EE7C37?style=for-the-badge&labelColor=555555&logo=github)](https://github.com/A-Box-of-Scraps/netseek)
-[![crates.io version](https://img.shields.io/crates/v/netseek?style=for-the-badge&labelColor=555555&logo=rust&color=EE7C37&label=crates.io)](https://crates.io/crates/netseek)
-[![MIT license](https://img.shields.io/badge/license-MIT-EE7C37?style=for-the-badge&labelColor=555555&logo=spdx)](https://github.com/A-Box-of-Scraps/netseek/blob/HEAD/LICENSE)
+[![crates.io version](https://img.shields.io/crates/v/netseek?style=for-the-badge&labelColor=555555&logo=rust&color=E33D29&label=crates.io)](https://crates.io/crates/netseek)
+[![MIT license](https://img.shields.io/badge/license-MIT-55AAFF?style=for-the-badge&labelColor=555555&logo=spdx)](https://github.com/A-Box-of-Scraps/netseek/blob/HEAD/LICENSE)
 [![CI status](https://img.shields.io/github/actions/workflow/status/A-Box-of-Scraps/netseek/CI.yml?style=for-the-badge&labelColor=555555&logo=githubactions&label=CI)](https://github.com/A-Box-of-Scraps/netseek/actions/workflows/CI.yml)
 
 netseek is a lightweight, agent-first web search CLI.
