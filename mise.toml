@@ -94,7 +94,8 @@ lint = { depends = [
 "lint:python:fix" = { run = "ruff check --fix scripts" }
 
 # Test
-test = { depends = ["test:packages"] }
+test = { depends = ["test:packages", "test:publish"] }
+"test:publish" = { run = "python3 -B -m unittest scripts.test_publish" }
 "test:packages" = { run = [
   "cargo llvm-cov nextest --no-clean --locked --workspace --cargo-quiet --all-features --no-tests=warn --no-fail-fast --json --summary-only --output-path target/coverage-summary.json",
   "python3 scripts/coverage_summary.py --min-file-lines 80 < target/coverage-summary.json",

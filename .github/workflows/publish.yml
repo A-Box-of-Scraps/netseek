@@ -2,6 +2,11 @@ name: Publish
 
 on:
   workflow_dispatch:
+    inputs:
+      recovery_artifact:
+        description: Saved release-plan-RUN_ID-ATTEMPT to finalize without publishing
+        type: string
+        required: false
 
 env:
   MISE_HTTP_TIMEOUT: 300s
@@ -19,6 +24,7 @@ jobs:
     uses: ./.github/workflows/CI.yml
 
   publish:
+    if: inputs.recovery_artifact == ''
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -50,3 +56,23 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
         run: python3 scripts/publish.py publish
+
+  finalize:
+    if: inputs.recovery_artifact != ''
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Recover changelogs from a default-branch publish run
+        env:
+          ARTIFACT: ${{ inputs.recovery_artifact }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish.py finalize

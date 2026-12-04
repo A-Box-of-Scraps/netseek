@@ -34,6 +34,18 @@ class Release(TypedDict):
     changelog: str
 
 
+class Repository(TypedDict):
+    full_name: str
+
+
+class WorkflowRun(TypedDict):
+    path: str
+    event: str
+    head_branch: str
+    head_repository: Repository
+    head_sha: str
+
+
 class Plan(TypedDict):
     source_commit: str
     crates: list[Release]
@@ -140,7 +152,10 @@ def publish(directory: Path) -> None:
             )
             print(f"- Published {name} {release['version']}", file=summary, flush=True)
 
-    paths = [release["changelog"] for release in plan["crates"]]
+    push_changelogs([release["changelog"] for release in plan["crates"]])
+
+
+def push_changelogs(paths: list[str]) -> None:
     _ = subprocess.run(["git", "add", "--", *paths], check=True)
     _ = subprocess.run(
         [
@@ -151,13 +166,74 @@ def publish(directory: Path) -> None:
             "user.email=41898282+github-actions[bot]@users.noreply.github.com",
             "commit",
             "-m",
-            "Next cycle",
+            "chore(release): finalize changelogs",
             "--",
             *paths,
         ],
         check=True,
     )
     _ = subprocess.run(["git", "push", "origin", f"HEAD:{os.environ['GITHUB_REF']}"], check=True)
+
+
+def section(notes: str, heading: str) -> str | None:
+    match = re.search(rf"^{re.escape(heading)}(?: - [^\n]*)?$.*?(?=^## |\Z)", notes, re.MULTILINE | re.DOTALL)
+    return match[0].rstrip() if match else None
+
+
+def download_recovery_artifact(directory: Path, artifact: str, repository: str, branch: str) -> str:
+    """Download a default-branch publish artifact and return its run's source commit."""
+    match = re.fullmatch(r"release-plan-([0-9]+)-[0-9]+", artifact)
+    if not match:
+        raise ValueError("Expected artifact name release-plan-RUN_ID-ATTEMPT")
+
+    run_id = match[1]
+    metadata = subprocess.check_output(["gh", "api", f"repos/{repository}/actions/runs/{run_id}"])
+    run = cast(WorkflowRun, json.loads(metadata))
+    if (
+        run["path"] != ".github/workflows/publish.yml"
+        or run["event"] != "workflow_dispatch"
+        or run["head_branch"] != branch
+        or run["head_repository"]["full_name"] != repository
+    ):
+        raise ValueError(f"Run {run_id} is not a default-branch publish run for {repository}")
+
+    _ = subprocess.run(["gh", "run", "download", run_id, "--repo", repository, "--name", artifact, "--dir", directory], check=True)
+    return run["head_sha"]
+
+
+def finalize(directory: Path, expected_source: str) -> None:
+    if subprocess.check_output(["git", "status", "--porcelain"]):
+        raise RuntimeError("Release finalization requires a clean checkout")
+    plan = cast(Plan, json.loads((directory / "plan.json").read_text()))
+    source = plan["source_commit"]
+    if source != expected_source:
+        raise ValueError("Release plan source does not match the workflow run")
+    _ = subprocess.run(["git", "merge-base", "--is-ancestor", source, "HEAD"], check=True)
+    # Old release plans store the preparation date only in the saved patch.
+    patch = (directory / "changelogs.patch").read_text()
+    updates: dict[Path, str] = {}
+    for release in plan["crates"]:
+        name, version = release["name"], release["version"]
+        if version not in index_versions(name):
+            raise RuntimeError(f"{name} {version} is not published")
+        path = Path(release["changelog"])
+        dates: set[str] = set(re.findall(rf"^\+## \[{re.escape(version)}\] - (\d{{4}}-\d{{2}}-\d{{2}})$", patch, re.MULTILINE))
+        if len(dates) != 1:
+            raise ValueError(f"Missing or ambiguous release date for {version}")
+        original = subprocess.check_output(["git", "show", f"{source}:{path}"], text=True)
+        prepared = release_notes(original, version, dates.pop())
+        heading = f"## [{version}]"
+        current = path.read_text()
+        if section(current, heading) == section(prepared, heading):
+            continue
+        if current != original:
+            raise RuntimeError(f"{path} diverged from the release plan; review the saved patch")
+        updates[path] = prepared
+
+    if updates:
+        for path, notes in updates.items():
+            _ = path.write_text(notes)
+        push_changelogs(list(map(str, updates)))
 
 
 if __name__ == "__main__":
@@ -167,5 +243,10 @@ if __name__ == "__main__":
             prepare(directory)
         case ["publish"]:
             publish(directory)
+        case ["finalize"]:
+            source = download_recovery_artifact(
+                directory, os.environ["ARTIFACT"], os.environ["GITHUB_REPOSITORY"], os.environ["DEFAULT_BRANCH"]
+            )
+            finalize(directory, source)
         case _:
-            sys.exit("Usage: publish.py {prepare|publish}")
+            sys.exit("Usage: publish.py {prepare|publish|finalize}")
