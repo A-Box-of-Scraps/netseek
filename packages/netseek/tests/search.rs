@@ -181,3 +181,23 @@ fn double_dash_searches_for_a_literal_command_name() -> Result<()> {
 	assert_eq!(run.requests, ["POST /html q=news"]);
 	Ok(())
 }
+
+#[test]
+fn unrecognized_media_rows_are_not_empty_searches() -> Result<()> {
+	for mode in ["news", "videos"] {
+		for filter in [&[][..], &[SINCE, "day"][..]] {
+			let mut args: Vec<&str> = vec![mode, QUERY];
+			args.extend_from_slice(filter);
+			let err: anyhow::Error = exchange(
+				&args,
+				&[(OK, TOKEN_PAGE), (OK, r#"{"results":[{"headline":"Example"}]}"#)],
+			)
+			.err()
+			.expect("expected schema error");
+			assert!(err.to_string().contains("result rows"));
+			let empty: Run = exchange(&args, &[(OK, TOKEN_PAGE), (OK, r#"{"results":[]}"#)])?;
+			assert!(empty.output.is_empty());
+		}
+	}
+	Ok(())
+}

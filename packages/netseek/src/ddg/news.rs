@@ -17,6 +17,11 @@ impl MediaRow for Article {
 	const PATH: &str = "news.js";
 	const STRIDE: u64 = 30;
 
+	fn has_result_data(&self) -> bool {
+		let has_content: bool = self.title.is_some() || self.url.is_some() || self.excerpt.is_some();
+		has_content || self.source.is_some() || self.date.is_some()
+	}
+
 	fn time_filter(since: Since) -> (&'static str, String) {
 		("df", since.code().to_owned())
 	}

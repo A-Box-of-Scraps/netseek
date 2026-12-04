@@ -18,6 +18,7 @@ pub(super) trait MediaRow: DeserializeOwned {
 	const KIND: &str;
 	const PATH: &str;
 	const STRIDE: u64;
+	fn has_result_data(&self) -> bool;
 	fn time_filter(since: Since) -> (&'static str, String);
 	fn published(&self) -> Option<DateTime<Utc>>;
 	fn into_record(self) -> Record;
@@ -42,6 +43,11 @@ impl Client {
 				T::KIND
 			);
 		}
+		ensure!(
+			response.results.is_empty() || response.results.iter().any(T::has_result_data),
+			"unrecognized DuckDuckGo {} result rows",
+			T::KIND
+		);
 		let now: DateTime<Utc> = Utc::now();
 		let cutoff: Option<DateTime<Utc>> = request.since.map(|since| since.cutoff(now));
 		let results: Vec<Record> = response

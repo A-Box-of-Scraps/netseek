@@ -25,6 +25,11 @@ impl MediaRow for Video {
 	const PATH: &str = "v.js";
 	const STRIDE: u64 = 60;
 
+	fn has_result_data(&self) -> bool {
+		let has_content: bool = self.title.is_some() || self.content.is_some() || self.description.is_some();
+		has_content || self.duration.is_some() || self.images.is_some() || self.published.is_some()
+	}
+
 	fn time_filter(since: Since) -> (&'static str, String) {
 		("f", format!("publishedAfter:{}", since.code()))
 	}
