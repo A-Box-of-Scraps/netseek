@@ -32,7 +32,6 @@ impl Client {
 				"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
 			)
 			.accept("*/*")
-			.accept_encoding("gzip, deflate, br, zstd")
 			.build()
 			.into();
 		Ok(Self {
