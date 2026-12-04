@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Added `--no-ai` to search via `noai.duckduckgo.com` for web, news, and video results.
+
 ### Fixed
 
 - Fixed web searches failing with `unrecognized DuckDuckGo website results` when DuckDuckGo returned Brotli-compressed
