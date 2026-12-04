@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - Added `--no-ai` to search via `noai.duckduckgo.com` for web, news, and video results.
