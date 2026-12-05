@@ -107,3 +107,7 @@ fn verify_filters(page: &Html, request: &Request) -> Result<()> {
 	}
 	Ok(())
 }
+
+#[cfg(test)]
+#[path = "../../tests/ddg/web.rs"]
+mod tests;

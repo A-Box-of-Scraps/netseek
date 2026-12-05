@@ -79,3 +79,7 @@ fn seconds(label: &str) -> Option<u64> {
 	}
 	Some(total)
 }
+
+#[cfg(test)]
+#[path = "../../tests/ddg/videos.rs"]
+mod tests;
