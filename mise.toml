@@ -5,7 +5,7 @@ cargo-nextest = "0.9.152"
 "cargo:cargo-dylint" = "6.4.0"
 "cargo:dylint-link" = "6.4.0"
 "cargo:jscpd" = "5.4.3"
-dprint = "0.66.1"
+dprint = "0.67.1"
 mold = { version = "3.0.0", os = ["linux"] }
 "pypi:basedpyright" = "1.40.2"
 python = "3.15"
