@@ -101,3 +101,8 @@ test = { depends = ["test:packages", "test:publish"] }
   "python3 scripts/coverage_summary.py --min-file-lines 80 < target/coverage-summary.json",
   "cargo llvm-cov report -q --fail-under-file-lines 80 --fail-under-lines 80 --fail-under-functions 80 --fail-under-regions 80 > /dev/null",
 ] }
+
+# Hillclimb
+"hillclimb:gate" = { run = "uv run --project .hillclimb --locked .hillclimb/scripts/gate.py" }
+"hillclimb:land" = { run = "uv run --project .hillclimb --locked .hillclimb/scripts/land.py" }
+"hillclimb:land:dryrun" = { run = "uv run --project .hillclimb --locked .hillclimb/scripts/land.py --dry-run" }

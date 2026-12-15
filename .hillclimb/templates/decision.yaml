@@ -1,0 +1,62 @@
+name: Decision
+path: decisions/*.md
+naming: sequential
+
+description: >
+  Preserve the reasoning behind an approved, consequential choice
+  that a future contributor might otherwise reverse without context.
+
+guidance: |
+  Record one coherent decision. Separate choices that can be reversed
+  independently. Preserve the original meaning when correcting a record.
+  To replace or revoke a decision, create a new record and link both ways.
+
+title:
+  required: true
+  guidance: State the choice that was made.
+
+metadata:
+  - name: Date
+    required: true
+    type: date
+    guidance: Record when the decision was made, in YYYY-MM-DD format.
+
+  - name: Decided by
+    required: true
+    guidance: Name the accountable human or humans, never an agent.
+
+  - name: Supersedes
+    links:
+      template: decision
+      minimum: 1
+    guidance: Link to each decision replaced or revoked by this one.
+
+  - name: Superseded by
+    links:
+      template: decision
+      minimum: 1
+    guidance: Link to the subsequent decision that replaces or revokes this one.
+
+sections:
+  - name: Context
+    required: true
+    guidance: Explain the circumstances and constraints that required a choice.
+
+  - name: Alternatives
+    guidance: Describe other approaches seriously considered.
+
+  - name: Decision
+    required: true
+    guidance: State exactly what was agreed.
+
+  - name: Rationale
+    required: true
+    guidance: Explain why this choice was preferred given the evidence available at the time.
+
+  - name: Consequences
+    required: true
+    guidance: Describe the benefits, costs, risks and commitments accepted.
+
+  - name: References
+    required: true
+    guidance: Identify the discussions, research, issues or prior decisions behind the choice.

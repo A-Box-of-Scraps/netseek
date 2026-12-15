@@ -1,0 +1,82 @@
+name: Issue
+path: board/issues/*.md
+naming: sequential
+
+description: >
+  Define one independently verifiable gap between the current state
+  and a desired state.
+
+guidance: |
+  Give a contributor enough context to work without the original conversation.
+  Describe the outcome. Prescribe implementation details only when they are
+  actual constraints or established decisions.
+
+  An issue can stand alone or contribute to a batch. Keep established issues
+  at their original paths. Prefer a new issue for a later regression.
+  For a working branch, use hillclimb/issue/<filename-without-extension>.
+
+title:
+  required: true
+  guidance: Name the problem or desired outcome.
+
+metadata:
+  - name: Status
+    required: true
+    choices: [open, blocked, resolved, cancelled]
+    default: open
+    guidance: |
+      open: Work remains to be done.
+      blocked: Progress requires an external prerequisite.
+      resolved: The acceptance criteria are satisfied in this revision.
+      cancelled: The work is no longer desired.
+
+  - name: Tags
+    guidance: Use comma-separated labels when useful for organization.
+
+sections:
+  - name: Problem
+    required: true
+    guidance: >
+      Establish the current state and why it falls short.
+      Demonstrate the failure before implementation when practical.
+
+  - name: Goal
+    required: true
+    guidance: Describe the outcome that closes this gap.
+
+  - name: Acceptance criteria
+    required: true
+    guidance: List observable conditions that must hold for resolution.
+
+  - name: Verification
+    required: true
+    guidance: Explain how to check those conditions and what results to expect.
+
+  - name: Constraints
+    guidance: Describe limitations, non-goals and binding decisions.
+
+  - name: Approach
+    guidance: Offer non-binding suggestions only when they add useful context.
+
+  - name: Dependencies
+    links:
+      template: issue
+      minimum: 1
+    guidance: Link to prerequisite issues.
+
+  - name: References
+    required: true
+    guidance: Identify sources, discussions, research, decisions or relevant existing work.
+
+  - name: Resolution
+    required_when:
+      Status: [resolved, cancelled]
+    guidance: >
+      Record the outcome and verification evidence alongside the work,
+      or explain why the issue was cancelled.
+
+  - name: Log
+    guidance: |
+      Start when meaningful work occurs. Append progress, discoveries
+      and blockers in chronological order. Explain what would unblock work
+      and why any acceptance criteria changed. Omit routine activity.

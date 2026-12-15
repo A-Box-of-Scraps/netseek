@@ -1,0 +1,33 @@
+name: Project
+path: research/PROJECT.md
+required: true
+
+description: >
+  Explain what the project is, why it exists and what it is not.
+
+guidance: |
+  Write for a newcomer. The document should stand on its own even if the
+  reader follows none of its links. Keep current work and roadmaps elsewhere.
+  Agree on changes to the project's purpose or boundaries with the human.
+
+title:
+  required: true
+  guidance: Use the project name.
+
+introduction:
+  guidance: Describe the project and, where useful, who it serves.
+
+sections:
+  - name: Purpose
+    required: true
+    guidance: Explain the problem the project exists to solve and why it matters.
+
+  - name: Boundaries
+    required: true
+    guidance: Describe the scope, limitations and explicit non-goals.
+
+  - name: Principles
+    guidance: Describe the values and preferences that distinguish this project.
+
+  - name: Further reading
+    guidance: Link to material that adds depth without being necessary for orientation.

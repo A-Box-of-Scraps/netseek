@@ -1,0 +1,40 @@
+name: Research
+path: research/notes/**/*.md
+naming: slug
+
+description: >
+  Preserve knowledge that is likely to be reused, costly to recover
+  or consequential to a decision.
+
+guidance: |
+  Keep notes current. Include negative results when they can save others
+  from repeating an investigation. Remove obsolete material and resolved
+  questions. Record consequential choices separately in decision records.
+  Start with a flat directory. Group notes when it improves navigation.
+
+title:
+  required: true
+  guidance: Name the topic or question in terms a future reader would search for.
+
+sections:
+  - name: Context
+    required: true
+    guidance: Explain what prompted the note and why it matters to this project.
+
+  - name: Method
+    guidance: Describe how the information was obtained and how to reproduce the work.
+
+  - name: Findings
+    required: true
+    guidance: >
+      Distinguish observations and reported claims from interpretation.
+      Identify assumptions, uncertainty and limits on what the evidence supports.
+
+  - name: Open questions
+    guidance: Identify what is still unknown and worth investigating.
+
+  - name: References
+    required: true
+    guidance: >
+      Identify the sources, including relevant discussions or original work.
+      Include links, dates, versions or experimental conditions where useful.

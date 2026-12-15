@@ -1,0 +1,23 @@
+# Copy this file to .hillclimb/config.toml to customize verification and landing.
+# All settings are optional. The values below are the defaults.
+
+[git]
+# Name of a Git remote configured in the local repository, not a URL.
+remote = "origin"
+
+# Short branch name. Omit to use the remote's recorded default branch.
+# Passing --target to gate.py or land.py overrides this setting.
+# target = "main"
+
+[land]
+# Seconds to wait for another worktree to release the target branch lock.
+# Must be positive. This does not limit how long verification can run.
+lock_timeout_seconds = 600
+
+# Wait this many seconds before each retry when the remote branch advances.
+# Each entry allows one retry. Use 0 for an immediate retry or [] for none.
+retry_delays_seconds = [1, 3, 10]
+
+# Randomly vary each delay by up to this fraction (0 to 1).
+# 0.2 means ±20%. Set to 0 for exact delays.
+retry_jitter = 0.2

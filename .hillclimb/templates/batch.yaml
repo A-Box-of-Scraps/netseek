@@ -1,0 +1,106 @@
+name: Batch
+path: board/batches/*.md
+naming: sequential
+
+description: >
+  Coordinate existing issues towards a demonstrable improvement
+  for a human to review and accept.
+
+guidance: |
+  Use a batch when work needs coordination or human oversight. Start with
+  actual issues. Verify the combined result against the original baseline
+  even if every issue passes its own checks.
+
+  Adapt the issue list as you learn. Agree on significant changes to the
+  target with the responsible human. A rejected candidate can be revised
+  and presented again. Keep completed batches at their original paths.
+  For a working branch, use hillclimb/batch/<filename-without-extension>.
+
+title:
+  required: true
+  guidance: Name the improvement the batch will demonstrate.
+
+metadata:
+  - name: Status
+    required: true
+    choices: [open, blocked, accepted, cancelled]
+    default: open
+    guidance: |
+      open: The batch is available or underway.
+      blocked: Progress requires an external prerequisite.
+      accepted: A human accepted the combined outcome.
+      cancelled: The work is no longer desired.
+
+  - name: Responsible
+    required_when:
+      Status: [accepted]
+    guidance: Add the responsible human on assignment. Omit while available.
+
+  - name: Accepted by
+    required_when:
+      Status: [accepted]
+    guidance: Identify the human who accepted the combined outcome.
+
+  - name: Accepted on
+    type: date
+    required_when:
+      Status: [accepted]
+    guidance: Record the acceptance date in YYYY-MM-DD format.
+
+  - name: Tags
+    guidance: Use comma-separated labels when useful for organization.
+
+sections:
+  - name: Context
+    required: true
+    guidance: Explain why this work belongs together. Link to the larger gap if applicable.
+
+  - name: Baseline
+    required: true
+    guidance: Establish what is true before the batch and how you know.
+
+  - name: Target
+    required: true
+    guidance: Describe the observable improvement or question to resolve.
+
+  - name: Acceptance criteria
+    required: true
+    guidance: State how to recognize success independently of the issue list.
+
+  - name: Verification
+    required: true
+    guidance: Describe how to demonstrate the combined outcome against the baseline.
+
+  - name: Constraints
+    guidance: Describe limits, non-goals and properties to preserve.
+
+  - name: Issues
+    required: true
+    links:
+      template: issue
+      minimum: 1
+    guidance: >
+      Link to the issues this batch coordinates. Group them where useful.
+      Only one active batch should coordinate a given issue at a time.
+
+  - name: References
+    required: true
+    guidance: Identify discussions, research, decisions or other sources behind the batch.
+
+  - name: Resolution
+    required_when:
+      Status: [accepted, cancelled]
+    guidance: Record the demonstrated outcome and evidence, or explain why work stopped.
+
+  - name: Retrospective
+    required_when:
+      Status: [accepted]
+    guidance: >
+      Compare the result with expectations. Identify missed assumptions,
+      wasted work or weaknesses in verification. Turn worthwhile lessons
+      into improvements to the gate, tools, guidance or future issues.
+
+  - name: Log
+    guidance: >
+      Append meaningful changes to scope, coordination, blockers and review
+      outcomes in chronological order. Leave implementation details in issues.

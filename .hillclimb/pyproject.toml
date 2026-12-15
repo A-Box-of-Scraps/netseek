@@ -1,0 +1,29 @@
+[project]
+name = "hillclimb"
+version = "0.2.0"
+requires-python = ">=3.15"
+dependencies = [
+  "filelock>=4.5",
+  "markdown-it-py>=4.3",
+  "pydantic>=2.14",
+  "ruamel.yaml>=0.19.1",
+]
+
+[tool.basedpyright]
+pythonVersion = "3.15"
+include = ["scripts"]
+executionEnvironments = [{ root = "scripts" }]
+venvPath = "."
+venv = ".venv"
+
+# Keep uv from discovering a parent workspace when syncing this project.
+[tool.uv.workspace]
+members = []
+
+[tool.ruff]
+# These are standalone scripts, not a package rooted alongside templates/.
+src = []
+line-length = 120
+
+[tool.ruff.format]
+indent-style = "tab"

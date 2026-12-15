@@ -10,6 +10,7 @@ Here is an overview of the project:
 .cargo/
 .githooks/
 .github/
+.hillclimb/
 packages/
 scripts/
 target/
@@ -29,9 +30,10 @@ rust-toolchain.toml
 rustfmt.toml
 ```
 
-## Verification
+## Hillclimb
 
-At least `mise run check` must pass to validate changes.
+We use Hillclimb. Project knowledge and work records live in `.hillclimb/`. Use the `use-hillclimb` skill when working
+on this project.
 
 ## Commits & Pull Requests
 

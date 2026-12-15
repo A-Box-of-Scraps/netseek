@@ -1,0 +1,37 @@
+name: Architecture
+path: arch/ARCH.md
+
+description: >
+  Help a newcomer locate the parts of the current system they need
+  to understand or change a particular behavior.
+
+guidance: |
+  Introduce this document once there is meaningful structure to explain.
+  Describe only the current revision. Update the description alongside
+  changes that would leave it inaccurate or materially incomplete.
+
+  Write for human navigation. Use short paragraphs, tables, diagrams,
+  notation or other representations that make relationships clear.
+  Link to detailed documents when a subsystem needs its own explanation.
+
+title:
+  required: true
+  guidance: Name the architecture being described.
+
+sections:
+  - name: Overview
+    required: true
+    guidance: Explain how the parts work together at a high level.
+
+  - name: Structure
+    required: true
+    guidance: Identify the main parts, their responsibilities and where to find them.
+
+  - name: Interactions
+    guidance: Explain important dependencies, flows and interfaces.
+
+  - name: Invariants
+    guidance: Describe properties to preserve and link to their enforcement where possible.
+
+  - name: References
+    guidance: Link to relevant decisions, research and supporting material.
