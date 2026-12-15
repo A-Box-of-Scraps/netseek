@@ -60,4 +60,5 @@ netseek videos --region us-en "sourdough starter"
 
 ---
 
-[Changelog](CHANGELOG.md) · [MIT License](LICENSE) · A Box of Scraps
+[Changelog](CHANGELOG.md) · [MIT License](https://github.com/A-Box-of-Scraps/netseek/blob/HEAD/packages/netseek/LICENSE)
+· A Box of Scraps
