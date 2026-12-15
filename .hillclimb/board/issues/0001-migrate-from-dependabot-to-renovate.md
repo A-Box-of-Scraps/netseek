@@ -1,6 +1,6 @@
 # Migrate from Dependabot to Renovate
 
-- Status: open
+- Status: resolved
 - Tags: dependencies, automation
 
 ## Problem
@@ -37,6 +37,17 @@ a gap in existing coverage.
 - [Dependabot configuration before migration](https://github.com/A-Box-of-Scraps/netseek/blob/a435233f3eeeffe843c6eb105a94f835fa670124/.github/dependabot.yml)
 - [Tool versions and checks](../../../mise.toml)
 - [Renovate mise manager](https://docs.renovatebot.com/modules/manager/mise/)
+
+## Resolution
+
+Commit `132f387` replaced Dependabot version updates with Renovate and retained the Monday schedule. GitHub
+vulnerability alerts remain enabled. No Dependabot PRs were open at verification. The onboarding report and local checks
+below document coverage and known gaps.
+
+Renovate PRs #8 through #17 landed on `main`. They updated mise tools, including cargo-nextest and the `aqua:`-prefixed
+cargo-llvm-cov, both dprint plugins and `Cargo.lock`. [PR #16](https://github.com/A-Box-of-Scraps/netseek/pull/16)
+updated both Dylint tools together, preserved their `cargo:` prefixes and passed the existing CI `check` job. The
+maintainer confirmed the merged updates work.
 
 ## Log
 
