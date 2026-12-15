@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "semanticCommits": "enabled",
+  "schedule": ["* * * * 1"],
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Use the cargo-nextest tags from the nextest monorepo",
+      "matchManagers": ["mise"],
+      "matchDepNames": ["cargo-nextest"],
+      "overridePackageName": "nextest-rs/nextest",
+      "extractVersion": "^cargo-nextest-(?<version>.+)$"
+    },
+    {
+      "matchManagers": ["mise"],
+      "matchDepNames": ["cargo:cargo-dylint", "cargo:dylint-link"],
+      "groupName": "Dylint tools"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^dprint\\.json$/"],
+      "matchStrings": ["\"npm:(?<depName>@dprint/[a-z0-9-]+)@(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "npm"
+    }
+  ]
+}

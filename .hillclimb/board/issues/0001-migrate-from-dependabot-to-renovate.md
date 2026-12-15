@@ -37,3 +37,27 @@ a gap in existing coverage.
 - [Dependabot configuration before migration](https://github.com/A-Box-of-Scraps/netseek/blob/a435233f3eeeffe843c6eb105a94f835fa670124/.github/dependabot.yml)
 - [Tool versions and checks](../../../mise.toml)
 - [Renovate mise manager](https://docs.renovatebot.com/modules/manager/mise/)
+
+## Log
+
+### 2026-12-15
+
+- Prepared the [Renovate configuration](../../../.github/renovate.json) and removal of Dependabot version updates on the
+  issue branch. Do not merge until the Renovate GitHub App has access to this repository and its onboarding report
+  confirms coverage. Leave the existing Dependabot schedule on `main` until then.
+- Renovate 45.38.0 passed `renovate-config-validator --strict`. Compared `renovate --platform=local --dry-run=extract`
+  with the manifests: 11 workspace crates and their lock entries, eight external action references across two workflows,
+  all 12 mise tool names and versions, the Rust channel, and four Hillclimb requirements with `uv.lock`. The two dprint
+  npm plugins required a custom matcher. The CI nightly date and Dylint metadata Git revision were not detected.
+- The local lookup proposed both Dylint tools at 6.6.0 and updates for both dprint plugins. Tested Renovate's edits in a
+  disposable copy: only the target versions changed, including for backend-prefixed tools and Linux-only `mold`.
+  Verified the `cargo-nextest-` tag prefix against upstream.
+- The unauthenticated local lookup skipped GitHub dependencies and hit a rate limit looking up Python. Checked the
+  current upstream action and tool tags separately.
+- Confirmed the Renovate GitHub App is installed for all repositories in the organization. GitHub's separate
+  vulnerability alerts are now enabled on netseek.
+- [Onboarding PR #6](https://github.com/A-Box-of-Scraps/netseek/pull/6) confirms that the hosted app detects both Cargo
+  manifests, both workflows, mise, Hillclimb's Python manifest and the Rust toolchain. It previews seven mise updates,
+  including cargo-llvm-cov, Ruff and uv. The default configuration does not detect the dprint plugins, proposes separate
+  Dylint updates and schedules updates at any time. Use the project configuration instead of merging the default
+  alongside it. Verify the first live update PR and CI after switching over.
