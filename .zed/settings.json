@@ -1,0 +1,13 @@
+{
+  "lsp": {
+    "basedpyright": {
+      "settings": {
+        "basedpyright": {
+          "analysis": {
+            "configFilePath": "${workspaceFolder}/.zed/pyrightconfig.json"
+          }
+        }
+      }
+    }
+  }
+}

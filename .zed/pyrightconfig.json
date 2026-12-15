@@ -1,0 +1,14 @@
+{
+  "include": ["../scripts", "../.hillclimb/scripts"],
+  "executionEnvironments": [
+    {
+      "root": "../.hillclimb/scripts",
+      "pythonVersion": "3.15",
+      "extraPaths": [
+        "../.hillclimb/.venv/lib/python*/site-packages",
+        "../.hillclimb/.venv/Lib/site-packages"
+      ]
+    },
+    { "root": ".." }
+  ]
+}

@@ -4,6 +4,7 @@
 !.vscode/settings.json
 .zed/**
 !.zed/settings.json
+!.zed/pyrightconfig.json
 
 # Cargo
 target/
