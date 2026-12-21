@@ -2,8 +2,8 @@
 "aqua:taiki-e/cargo-llvm-cov" = "0.9.4"
 cargo-binstall = "1.30.0"
 cargo-nextest = "0.9.154"
-"cargo:cargo-dylint" = "6.6.0"
-"cargo:dylint-link" = "6.6.0"
+"cargo:cargo-dylint" = "6.7.0"
+"cargo:dylint-link" = "6.7.0"
 "cargo:jscpd" = "5.4.3"
 dprint = "0.67.1"
 mold = { version = "3.0.0", os = ["linux"] }
