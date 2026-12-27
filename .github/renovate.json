@@ -15,12 +15,20 @@
       "extractVersion": "^cargo-nextest-(?<version>.+)$"
     },
     {
-      "matchManagers": ["mise"],
-      "matchDepNames": ["cargo:cargo-dylint", "cargo:dylint-link"],
+      "matchPackageNames": ["trailofbits/dylint"],
       "groupName": "Dylint tools"
     }
   ],
   "customManagers": [
+    {
+      "description": "Track both Dylint binaries because Renovate does not resolve mise tool aliases",
+      "customType": "regex",
+      "managerFilePatterns": ["/^mise\\.toml$/"],
+      "matchStrings": ["(?<depName>cargo-dylint|dylint-link) = \\{ version = \"(?<currentValue>[^\"]+)\""],
+      "packageNameTemplate": "trailofbits/dylint",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
     {
       "customType": "regex",
       "managerFilePatterns": ["/^dprint\\.json$/"],
