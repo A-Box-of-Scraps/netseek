@@ -1,6 +1,6 @@
 # Avoid Dylint cache misses on unrelated updates
 
-- Status: open
+- Status: resolved
 - Tags: ci, dylint
 
 ## Problem
@@ -39,6 +39,13 @@ confirmed against the pinned revision below. Recheck `lints/rust-toolchain.toml`
 - [Workspace manifest](../../../Cargo.toml) and [mise tools](../../../mise.toml)
 - [Pinned lint toolchain](https://github.com/A-Box-of-Scraps/abos-rs/blob/b125ca4385b9607d9f5196bff545ec02db42ef72/lints/rust-toolchain.toml)
 
+## Resolution
+
+Commit `2b956fb` limits the manifest digest to the two Dylint tool entries and `workspace.metadata.dylint`. Both CI runs
+passed on that commit on `main`. The [first run](https://github.com/A-Box-of-Scraps/netseek/actions/runs/52084171000)
+saved the new Dylint cache. The [second run](https://github.com/A-Box-of-Scraps/netseek/actions/runs/52084426609)
+reported an exact hit on the primary key and restored the cache successfully.
+
 ## Log
 
 ### 2026-12-27
@@ -51,4 +58,3 @@ confirmed against the pinned revision below. Recheck `lints/rust-toolchain.toml`
   respectively. Changing tool matching or the lint pattern also changed the digest.
 - The workflow key is unchanged in structure. Substituting `nightly-2026-11-21` for `nightly-2026-11-20` changed the
   full key with identical manifests. The Hillclimb gate passed, including `mise run check`.
-- Still needed: confirm the first CI run saves the new key and the second run on the same ref restores it.
