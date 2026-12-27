@@ -1,11 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "semanticCommits": "enabled",
-  "schedule": ["* * * * 1"],
-  "lockFileMaintenance": {
-    "enabled": true
-  },
+  "extends": ["github>A-Box-of-Scraps/renovate-config"],
   "packageRules": [
     {
       "description": "Use the cargo-nextest tags from the nextest monorepo",
