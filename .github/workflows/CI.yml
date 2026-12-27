@@ -37,6 +37,11 @@ jobs:
       - name: Cache Cargo dependencies and build artifacts
         uses: Swatinem/rust-cache@v2
 
+      - name: Install and cache mise tools
+        uses: jdx/mise-action@v5
+        with:
+          cache: true
+
       - name: Hash Dylint manifest inputs
         id: dylint-inputs
         run: |
@@ -50,11 +55,6 @@ jobs:
             ~/.dylint_drivers
             target/dylint/libraries
           key: dylint-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.LINT_TOOLCHAIN }}-${{ steps.dylint-inputs.outputs.digest }}-${{ hashFiles('.cargo/config.toml', 'rust-toolchain.toml') }}
-
-      - name: Install and cache mise tools
-        uses: jdx/mise-action@v5
-        with:
-          cache: true
 
       - name: Check
         run: mise run check

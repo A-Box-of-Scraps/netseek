@@ -11,7 +11,7 @@ dylint-link = { version = "6.7.0", matching = "dylint-link" }
 jscpd = "5.4.4"
 mold = { version = "3.1.0", os = ["linux"] }
 "pypi:basedpyright" = "1.40.3"
-python = "3.15"
+python = "3.15.3"
 ruff = "0.17.8"
 uv = "0.14.0"
 
