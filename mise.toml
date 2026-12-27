@@ -4,7 +4,7 @@ cargo-binstall = "1.31.0"
 cargo-nextest = "0.9.154"
 "cargo:cargo-dylint" = "6.7.0"
 "cargo:dylint-link" = "6.7.0"
-"cargo:jscpd" = "5.4.4"
+"cargo:jscpd" = { version = "5.4.4", bin = "jscpd" }
 dprint = "0.67.2"
 mold = { version = "3.1.0", os = ["linux"] }
 "pypi:basedpyright" = "1.40.3"
