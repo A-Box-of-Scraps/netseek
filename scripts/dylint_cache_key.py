@@ -7,19 +7,19 @@ from pathlib import Path
 from typing import cast
 
 
-def section(path: str, *keys: str) -> object:
+def table(path: str, *keys: str) -> dict[str, object]:
     with Path(path).open("rb") as manifest:
-        value: object = tomllib.load(manifest)
+        value: dict[str, object] = tomllib.load(manifest)
     for key in keys:
-        value = cast(dict[str, object], value)[key]
+        value = cast(dict[str, object], value[key])
     return value
 
 
 def main() -> None:
+    tools = table("mise.toml", "tools")
     inputs = {
-        "tools": section("mise.toml", "tools"),
-        "dependencies": section("Cargo.toml", "workspace", "dependencies"),
-        "dylint": section("Cargo.toml", "workspace", "metadata", "dylint"),
+        "tools": {name: tools[name] for name in ("cargo-dylint", "dylint-link")},
+        "dylint": table("Cargo.toml", "workspace", "metadata", "dylint"),
     }
     encoded = json.dumps(inputs, sort_keys=True, separators=(",", ":")).encode()
     print(hashlib.sha256(encoded).hexdigest())

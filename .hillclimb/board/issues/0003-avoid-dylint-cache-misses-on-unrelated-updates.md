@@ -38,3 +38,17 @@ confirmed against the pinned revision below. Recheck `lints/rust-toolchain.toml`
 - [Cache script](../../../scripts/dylint_cache_key.py) and [workflow key](../../../.github/workflows/CI.yml)
 - [Workspace manifest](../../../Cargo.toml) and [mise tools](../../../mise.toml)
 - [Pinned lint toolchain](https://github.com/A-Box-of-Scraps/abos-rs/blob/b125ca4385b9607d9f5196bff545ec02db42ef72/lints/rust-toolchain.toml)
+
+## Log
+
+### 2026-12-27
+
+- Narrowed the digest to both Dylint tool entries and the complete lint metadata. Added `mise run test:dylint-cache` to
+  the project checks. The regression test failed on the original script when only Ruff changed, then passed with the new
+  input selection.
+- In copies of the workspace manifests, changing Ruff, Python or anyhow individually preserved `7eecc63c08c1`. Updating
+  cargo-dylint, dylint-link or the abos-rs revision instead gave `a26977aba4ff`, `720760b8f698` and `d474af87079f`
+  respectively. Changing tool matching or the lint pattern also changed the digest.
+- The workflow key is unchanged in structure. Substituting `nightly-2026-11-21` for `nightly-2026-11-20` changed the
+  full key with identical manifests. The Hillclimb gate passed, including `mise run check`.
+- Still needed: confirm the first CI run saves the new key and the second run on the same ref restores it.
