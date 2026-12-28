@@ -3,12 +3,24 @@ use anyhow::Result;
 use serde_json::Value;
 use std::io::Write;
 
-pub(crate) fn write(mut writer: impl Write, batch: &Batch, json: bool) -> Result<()> {
-	if json {
-		serde_json::to_writer(&mut writer, batch)?;
-		writeln!(writer)?;
-		return Ok(());
+#[derive(Clone, Copy)]
+pub(crate) enum Format {
+	Text,
+	Json,
+}
+
+pub(crate) fn write(mut writer: impl Write, batch: &Batch, format: Format) -> Result<()> {
+	match format {
+		Format::Text => write_text(writer, batch),
+		Format::Json => {
+			serde_json::to_writer(&mut writer, batch)?;
+			writeln!(writer)?;
+			Ok(())
+		}
 	}
+}
+
+fn write_text(mut writer: impl Write, batch: &Batch) -> Result<()> {
 	for (index, record) in batch.results.iter().enumerate() {
 		if index > 0 {
 			writeln!(writer)?;

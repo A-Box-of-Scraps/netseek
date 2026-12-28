@@ -35,6 +35,11 @@ rustfmt.toml
 We use Hillclimb. Project knowledge and work records live in `.hillclimb/`. Use the `use-hillclimb` skill when working
 on this project.
 
+## Correctness by Construction
+
+Design types and APIs so that invalid states are unrepresentable and invalid operations are uncallable. Prefer
+compile-time guarantees over runtime checks whenever practical.
+
 ## Commits & Pull Requests
 
 - Follow the Conventional Commits specification for commit messages.

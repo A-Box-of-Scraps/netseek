@@ -13,6 +13,10 @@ use std::num::NonZeroU32;
 )]
 mod args {
 	use super::{NonZeroU32, Parser, Safe, Since, Subcommand, region, value_parser};
+	use crate::output::Format;
+	use clap::ArgAction;
+	use clap::builder::{BoolValueParser, TypedValueParser};
+
 	const MAX_LIMIT: i64 = 100;
 	#[derive(Parser)]
 	#[command(version, about, arg_required_else_help = true)]
@@ -25,8 +29,13 @@ mod args {
 		#[arg(long, global = true)]
 		pub(super) no_ai: bool,
 		/// Print a JSON object with results and next_url.
-		#[arg(long, global = true)]
-		pub(super) json: bool,
+		#[arg(
+			long = "json",
+			global = true,
+			action = ArgAction::SetTrue,
+			value_parser = BoolValueParser::new().map(|json| if json { Format::Json } else { Format::Text })
+		)]
+		pub(super) format: Format,
 		/// Direct upstream page (website search supports only page 1).
 		#[arg(long, global = true, default_value = "1")]
 		pub(super) page: NonZeroU32,
@@ -101,7 +110,7 @@ impl Cli {
 			.skip(self.offset)
 			.take(self.limit.into())
 			.collect();
-		output::write(writer, &batch, self.json)
+		output::write(writer, &batch, self.format)
 	}
 }
 
