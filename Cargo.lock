@@ -1255,9 +1255,9 @@ dependencies = [
 
 [[package]]
 name = "tiny_http"
-version = "0.12.0"
+version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "389915df6413a2e74fb181895f933386023c71110878cd0825588928e64cdc82"
+checksum = "3fc77e379dfaccc1f71b49f2d72d5cace188c45748c2b035895d07be1a88b7c1"
 dependencies = [
  "ascii",
  "chunked_transfer",
