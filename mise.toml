@@ -19,6 +19,7 @@ abos_dir = ".dylint/{{ vars.abos_lints }}"
 abos_script = "{{ vars.abos_dir }}/abos-lints.py"
 
 [settings]
+lockfile = true
 task.output = "interleave"
 task.quiet = true
 
