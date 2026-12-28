@@ -4,18 +4,35 @@ import os
 import subprocess
 import tempfile
 import unittest
-from contextlib import chdir
+from collections.abc import Generator
+from contextlib import chdir, contextmanager
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
 from scripts import publish
 
 
+@contextmanager
+def capture_git_output() -> Generator[None, None, None]:
+    # Git writes to inherited file descriptors, bypassing unittest's Python stream buffers.
+    with tempfile.TemporaryFile(mode="w+", errors="replace") as log:
+        run = partial(subprocess.run, stdout=log, stderr=log)
+        with patch.object(subprocess, "run", run):
+            try:
+                yield
+            except Exception as error:
+                _ = log.seek(0)
+                error.add_note(log.read())
+                raise
+
+
 def git(*args: str) -> str:
-    return subprocess.check_output(["git", *args], text=True, stderr=subprocess.PIPE).strip()
+    return subprocess.check_output(["git", *args], text=True).strip()
 
 
 class RecoveryTest(unittest.TestCase):
+    @capture_git_output()
     def test_retry_after_rejected_push(self) -> None:
         with tempfile.TemporaryDirectory() as temp, chdir(temp):
             remote = Path(temp, "origin.git")
