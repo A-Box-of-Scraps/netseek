@@ -8,21 +8,26 @@
       "matchDepNames": ["cargo-nextest"],
       "overridePackageName": "nextest-rs/nextest",
       "extractVersion": "^cargo-nextest-(?<version>.+)$"
-    },
-    {
-      "matchPackageNames": ["trailofbits/dylint"],
-      "groupName": "Dylint tools"
     }
   ],
   "customManagers": [
     {
-      "description": "Track both Dylint binaries because Renovate does not resolve mise tool aliases",
+      "description": "Track cargo-dylint because Renovate does not resolve mise tool aliases",
       "customType": "regex",
       "managerFilePatterns": ["/^mise\\.toml$/"],
-      "matchStrings": ["(?<depName>cargo-dylint|dylint-link) = \\{ version = \"(?<currentValue>[^\"]+)\""],
+      "matchStrings": ["(?<depName>cargo-dylint) = \\{ version = \"(?<currentValue>[^\"]+)\""],
       "packageNameTemplate": "trailofbits/dylint",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": "Track prebuilt ABOS lint releases",
+      "customType": "regex",
+      "managerFilePatterns": ["/^mise\\.toml$/"],
+      "matchStrings": ["abos_lints = \"lints-v(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "A-Box-of-Scraps/abos-rs",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^lints-v(?<version>.+)$"
     },
     {
       "customType": "regex",

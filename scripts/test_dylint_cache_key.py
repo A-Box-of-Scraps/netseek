@@ -1,4 +1,4 @@
-"""Check which manifest changes invalidate the Dylint cache."""
+"""Check which mise changes invalidate the Dylint caches."""
 
 import subprocess
 import sys
@@ -10,38 +10,26 @@ from textwrap import dedent
 SCRIPT = Path(__file__).with_name("dylint_cache_key.py").resolve()
 
 
-def digest(
-    *, cargo_dylint: str = "1", dylint_link: str = "1", ruff: str = "1", anyhow: str = "1", revision: str = "abc"
-) -> str:
+def cache_inputs(*, cargo_dylint: str = "1", abos_lints: str = "lints-v1", ruff: str = "1") -> dict[str, str]:
     with tempfile.TemporaryDirectory() as temp:
         _ = Path(temp, "mise.toml").write_text(
             dedent(f"""\
                 [tools]
                 cargo-dylint = {{ version = "{cargo_dylint}", matching = "cargo-dylint" }}
-                dylint-link = {{ version = "{dylint_link}", matching = "dylint-link" }}
                 ruff = "{ruff}"
-                """)
-        )
-        _ = Path(temp, "Cargo.toml").write_text(
-            dedent(f"""\
-                [workspace.dependencies]
-                anyhow = "{anyhow}"
 
-                [workspace.metadata.dylint]
-                libraries = [{{ git = "https://example.org/lints.git", rev = "{revision}" }}]
+                [vars]
+                abos_lints = "{abos_lints}"
                 """)
         )
-        return subprocess.check_output([sys.executable, SCRIPT], cwd=temp, text=True).strip()
+        output = subprocess.check_output([sys.executable, SCRIPT], cwd=temp, text=True)
+        return dict(line.split("=", 1) for line in output.splitlines())
 
 
 class DylintCacheKeyTest(unittest.TestCase):
-    def test_unrelated_updates_preserve_digest(self) -> None:
-        baseline = digest()
-        self.assertEqual(baseline, digest(ruff="2"))
-        self.assertEqual(baseline, digest(anyhow="2"))
+    def test_unrelated_updates_preserve_both_caches(self) -> None:
+        self.assertEqual(cache_inputs(), cache_inputs(ruff="2"))
 
-    def test_lint_updates_change_digest(self) -> None:
-        baseline = digest()
-        self.assertNotEqual(baseline, digest(cargo_dylint="2"))
-        self.assertNotEqual(baseline, digest(dylint_link="2"))
-        self.assertNotEqual(baseline, digest(revision="def"))
+    def test_lint_updates_change_only_the_matching_cache(self) -> None:
+        self.assertEqual(cache_inputs(cargo_dylint="2"), {"abos": "lints-v1", "dylint": "2"})
+        self.assertEqual(cache_inputs(abos_lints="lints-v2"), {"abos": "lints-v2", "dylint": "1"})

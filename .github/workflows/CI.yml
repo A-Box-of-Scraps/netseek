@@ -8,7 +8,7 @@ on:
       - main
 
 env:
-  LINT_TOOLCHAIN: nightly-2026-11-20
+  LINT_TOOLCHAIN: nightly-2026-12-28
   MISE_HTTP_TIMEOUT: 300s
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
         run: rustup toolchain install
 
       - name: Install lint Rust toolchain
-        run: rustup toolchain install "$LINT_TOOLCHAIN" --profile minimal --component rustc-dev,llvm-tools-preview,clippy,rustfmt
+        run: rustup toolchain install "$LINT_TOOLCHAIN" --profile minimal --component rustc-dev,llvm-tools-preview
 
       - name: Cache Cargo dependencies and build artifacts
         uses: Swatinem/rust-cache@v2
@@ -42,19 +42,23 @@ jobs:
         with:
           cache: true
 
-      - name: Hash Dylint manifest inputs
-        id: dylint-inputs
-        run: |
-          digest=$(python3 scripts/dylint_cache_key.py)
-          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Read lint versions
+        id: lints
+        run: python3 scripts/dylint_cache_key.py >> "$GITHUB_OUTPUT"
 
-      - name: Cache Dylint driver and compiled lint libraries
+      - name: Cache ABOS lint binary and resolver
         uses: actions/cache@v6
         with:
-          path: |
-            ~/.dylint_drivers
-            target/dylint/libraries
-          key: dylint-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.LINT_TOOLCHAIN }}-${{ steps.dylint-inputs.outputs.digest }}-${{ hashFiles('.cargo/config.toml', 'rust-toolchain.toml') }}
+          path: .dylint
+          key: abos-lints-${{ runner.os }}-${{ runner.arch }}-${{ steps.lints.outputs.abos }}
+
+      - name: Cache Dylint driver
+        uses: actions/cache@v6
+        with:
+          path: ~/.dylint_drivers
+          key: dylint-driver-${{ runner.os }}-${{ runner.arch }}-${{ env.LINT_TOOLCHAIN }}-${{ steps.lints.outputs.dylint }}
 
       - name: Check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: mise run check

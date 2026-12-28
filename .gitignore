@@ -8,6 +8,7 @@
 
 # Cargo
 target/
+.dylint/
 
 # Env Variables
 .env

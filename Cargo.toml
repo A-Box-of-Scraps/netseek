@@ -66,8 +66,3 @@ unnecessary_struct_initialization = "warn"
 # Cargo
 cargo_common_metadata = "warn"
 wildcard_dependencies = "warn"
-
-[workspace.metadata.dylint]
-libraries = [
-  { git = "https://github.com/A-Box-of-Scraps/abos-rs.git", rev = "9c9b40876dfaa67d4988b10d0490286cfdacbead", pattern = "lints/rules" },
-]

@@ -1,19 +1,22 @@
 [tool_alias]
 cargo-dylint = "github:trailofbits/dylint"
-dylint-link = "github:trailofbits/dylint"
 
 [tools]
 "aqua:taiki-e/cargo-llvm-cov" = "0.9.4"
 cargo-dylint = { version = "6.7.0", matching = "cargo-dylint" }
 cargo-nextest = "0.9.154"
 dprint = "0.67.2"
-dylint-link = { version = "6.7.0", matching = "dylint-link" }
 jscpd = "5.5.0"
 mold = { version = "3.1.0", os = ["linux"] }
 "pypi:basedpyright" = "1.40.3"
 python = "3.15.3"
 ruff = "0.17.8"
 uv = "0.14.0"
+
+[vars]
+abos_lints = "lints-v0.2.0"
+abos_dir = ".dylint/{{ vars.abos_lints }}"
+abos_script = "{{ vars.abos_dir }}/abos-lints.py"
 
 [settings]
 task.output = "interleave"
@@ -23,7 +26,6 @@ task.quiet = true
 "rust:fmt" = { run = "cargo fmt --all -q" }
 "rust:fmt:check" = { run = "cargo fmt --all -q --check" }
 "rust:build" = { run = "cargo build --locked --workspace" }
-"rust:dylint" = { env = { DYLINT_RUSTFLAGS = "-D warnings" }, run = "cargo dylint --all --workspace --fail-on-no-libraries -q -- --all-targets --all-features --locked -q" }
 "rust:clippy" = { env = { CARGO_BUILD_WARNINGS = "deny" }, run = "cargo clippy --locked --workspace --all-targets --all-features -q" }
 "rust:docs" = { env = { CARGO_BUILD_WARNINGS = "deny" }, run = "cargo doc --locked --workspace --all-features -q --no-deps" }
 "rust:clippy:fix" = { run = "cargo clippy --fix --locked --workspace --all-features -q" }
@@ -77,8 +79,15 @@ lint = { depends = [
   "lint:python",
 ] }
 
-"lint:dylint" = { depends = ["lint:dylint:packages"] }
-"lint:dylint:packages" = { extends = "rust:dylint", dir = "." }
+"install:abos-lints" = { skip_if = "{{ vars.abos_script is file }}", run = """
+gh release download {{ vars.abos_lints }} --repo A-Box-of-Scraps/abos-rs \
+  --pattern abos-lints.py --dir {{ vars.abos_dir }}
+""" }
+
+"lint:dylint" = { depends = ["install:abos-lints"], env = { DYLINT_RUSTFLAGS = "-D warnings" }, run = """
+cargo dylint --all --lib-path "{{ exec(command='python ' ~ vars.abos_script) }}" \
+  --workspace --fail-on-no-libraries -q -- --all-targets --all-features --locked -q
+""" }
 
 "lint:packages" = { extends = "rust:clippy", dir = ".", depends = [
   "lint:packages:docs",
