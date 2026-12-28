@@ -3,6 +3,22 @@ name: CI
 on:
   workflow_call:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/Cargo.toml'
+      - '.cargo/config.toml'
+      - '.github/workflows/CI.yml'
+      - '.jscpd.json'
+      - 'Cargo.lock'
+      - 'clippy.toml'
+      - 'dprint.json'
+      - 'mise.lock'
+      - 'mise.toml'
+      - 'ruff.toml'
+      - 'rust-toolchain.toml'
+      - 'rustfmt.toml'
   pull_request:
     branches:
       - main
