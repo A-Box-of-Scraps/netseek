@@ -8,7 +8,7 @@ cargo-dylint = { version = "6.7.0", matching = "cargo-dylint" }
 cargo-nextest = "0.9.154"
 dprint = "0.67.2"
 dylint-link = { version = "6.7.0", matching = "dylint-link" }
-jscpd = "5.4.4"
+jscpd = "5.5.0"
 mold = { version = "3.1.0", os = ["linux"] }
 "pypi:basedpyright" = "1.40.3"
 python = "3.15.3"
