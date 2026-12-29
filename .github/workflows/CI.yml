@@ -57,6 +57,7 @@ jobs:
         uses: jdx/mise-action@v5
         with:
           cache: true
+          cache_key: "mise-v1-{{platform}}-{{install_args_hash}}-p{{cache_period}}-${{ hashFiles('mise.lock') }}"
 
       - name: Read lint versions
         id: lints
